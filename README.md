@@ -4,7 +4,7 @@ Angular 17 + Tailwind CSS front end for a civic crime-reporting platform: citize
 
 ## Live demo
 
-**https://crime-reporting-system.vercel.app**
+**https://crime-reporting-system-ruby.vercel.app**
 
 The hosted build runs in **demo mode**: the Spring Boot backend lives in a separate repository, so an `HttpInterceptor` (`src/app/core/demo/`) answers every API call from seeded data kept in your browser's `localStorage`. Nothing leaves your browser; use the "Reset demo data" link in the banner to start over.
 
