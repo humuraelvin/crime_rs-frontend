@@ -1,7 +1,6 @@
 {
   "app.title": "Sisitemu yo Gucunga Polisi n'Ibyaha",
   "app.welcome": "Murakaza neza kuri Sisitemu yo Gucunga Polisi n'Ibyaha",
-
   "nav.home": "Ahabanza",
   "nav.complaints": "Ibirego",
   "nav.report": "Gutanga Ikibazo",
@@ -12,7 +11,6 @@
   "nav.logout": "Gusohoka",
   "nav.admin": "Ikibaho cy'Ubuyobozi",
   "nav.police": "Ikibaho cya Polisi",
-
   "complaint.title": "Ibirego",
   "complaint.create": "Gutanga Ikirego",
   "complaint.edit": "Guhindura Ikirego",
@@ -44,7 +42,6 @@
   "complaint.add_evidence": "Ongeraho Ibimenyetso",
   "complaint.remove_evidence": "Gusiba",
   "complaint.id": "Nimero",
-
   "crimeTypes.theft": "Ubujura",
   "crimeTypes.assault": "Guhohotera",
   "crimeTypes.burglary": "Kwinjira mu nzu y'abandi",
@@ -53,7 +50,6 @@
   "crimeTypes.harassment": "Gukomeza kugirira nabi umuntu",
   "crimeTypes.drugRelated": "Bifitanye isano n'ibiyobyabwenge",
   "crimeTypes.other": "Ibindi",
-
   "validation.crimeTypeRequired": "Ubwoko bw'icyaha busabwe",
   "validation.locationRequired": "Ahantu busabwe",
   "validation.descriptionRequired": "Ibisobanuro bisabwe",
@@ -76,7 +72,6 @@
   "validation.codeRequired": "Kode yo kwemeza isabwe",
   "validation.codeInvalid": "Nyabuneka shyiramo kode y'imibare 6 yemewe",
   "validation.passwordMismatch": "Amagambo y'ibanga ntabwo ahura",
-
   "actions.cancel": "Guhagarika",
   "actions.remove": "Gukuraho",
   "actions.changeFile": "Guhindura dosiye",
@@ -98,7 +93,6 @@
   "actions.verify": "Kwemeza",
   "actions.resend": "Kongera Kohereza Kode",
   "actions.skip": "Gukirikira Ubu",
-
   "auth.login": "Kwinjira",
   "auth.loginTitle": "Injira mu konte yawe",
   "auth.loginSubtitle": "Shyiramo umwirondoro wawe kugira ngo winjire mu konte yawe",
@@ -134,7 +128,6 @@
   "auth.verificationCodeSent": "Kode yo kwemeza yoherejwe kuri imeyili yawe. Nyabuneka reba inbox yawe na spam folder.",
   "auth.checkEmailForCode": "Nyabuneka reba imeyili yawe kugira ngo ubone kode y'imibare 6 yo kwemeza.",
   "auth.resendCode": "Nturabona kode? Ongera uyohereze",
-
   "forgotPassword.title": "Kwibagirwa Ijambo ry'Ibanga",
   "forgotPassword.enterEmail": "Shyiramo imeyili yawe maze tuzakoherereza kode y'imibare 6 yo gusubiza ijambo ryawe ry'ibanga.",
   "forgotPassword.enterCode": "Nyabuneka shyiramo kode y'imibare 6 yoherejwe kuri imeyili yawe.",
@@ -148,7 +141,6 @@
   "forgotPassword.resetPassword": "Gusubiza Ijambo ry'Ibanga",
   "forgotPassword.rememberPassword": "Wibuka ijambo ryawe ry'ibanga?",
   "forgotPassword.backToLogin": "Gusubira ku Kwinjira",
-
   "status.submitted": "Byatanzwe",
   "status.under_review": "Birasuzumwa",
   "status.assigned": "Byagenywe",
@@ -156,7 +148,6 @@
   "status.resolved": "Byakemutse",
   "status.rejected": "Byanzwe",
   "status.closed": "Byafunzwe",
-
   "messages.loading": "Birimo gutaha...",
   "messages.success": "Byagenze neza!",
   "messages.error": "Habaye ikibazo!",
@@ -202,7 +193,6 @@
   "messages.codeSent": "Kode yo kwemeza yoherejwe kuri imeyili yawe",
   "messages.errorResendingCode": "Hari ikibazo mu kohereza kode yo kwemeza. Nyabuneka ongera ugerageze.",
   "messages.invalidVerificationCode": "Kode yo kwemeza ntiyemewe. Nyabuneka ongera ugerageze.",
-
   "profile.title": "Umwirondoro Wanjye",
   "profile.personalInfo": "Amakuru Bwite",
   "profile.updateInfo": "Guhindura Umwirondoro",
@@ -220,7 +210,6 @@
   "profile.notProvided": "Ntibitanzwe",
   "profile.refreshProfile": "Kuvugurura Umwirondoro",
   "profile.addressReadOnly": "Kuvugurura aderesi ntibifashishwa ubu. Aha hari aho ureba gusa.",
-
   "dashboard.title": "Ikibaho",
   "dashboard.welcomeHeader": "Murakaza neza kuri Sisitemu yo Gucunga Polisi n'Ibyaha",
   "dashboard.welcomeMessage": "Nk'umuturage, ushobora gutanga ibirego by'ibyaha, kureba ibirego by'ibyaha watanze no gukurikirana aho bigeze.",
@@ -240,7 +229,6 @@
   "dashboard.stats.inProgressComplaints": "Ibirego Bigikorerwa",
   "dashboard.recentComplaints": "Ibirego Vuba",
   "dashboard.viewAll": "Reba Byose",
-
   "home.hero.title": "Sisitemu yo Gucunga Polisi n'Ibyaha",
   "home.hero.subtitle": "Byizewe. Byihuse. Byeruye. Tanga ibirego by'icyaha wihanganye.",
   "home.hero.tagline": "Gutera Abaturage Imbaraga, Raporo Imwe Ku Yindi",
@@ -277,11 +265,9 @@
   "home.footer.copyright": "© {{year}} Sisitemu yo Gucunga Polisi n'Ibyaha. Uburenganzira bwose bwihariwe.",
   "home.footer.developedBy": "Yakozwe n'❤️ na",
   "home.footer.developerName": "Elvin Humura",
-
   "language.en": "Icyongereza",
   "language.fr": "Igifaransa",
   "language.rw": "Ikinyarwanda",
-
   "pagination": {
     "previous": "Ibanza",
     "next": "Ikurikira",
@@ -335,5 +321,11 @@
   "search.allRanks": "Ipeti Ryose",
   "search.allRoles": "Imirimo Yose",
   "search.allStatuses": "Imiterere Yose",
-  "search.allTypes": "Ubwoko Bwose"
+  "search.allTypes": "Ubwoko Bwose",
+  "nav.assigned": "Ibyahawe",
+  "nav.myCases": "Dosiye zanjye",
+  "nav.officers": "Abapolisi",
+  "nav.departments": "Ibiro",
+  "nav.users": "Abakoresha",
+  "nav.reports": "Raporo"
 }

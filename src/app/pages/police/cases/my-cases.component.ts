@@ -77,7 +77,7 @@ import { of } from 'rxjs';
                     <div class="text-sm font-medium text-gray-900">#{{ complaint.id }}</div>
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap">
-                    <div class="text-sm text-gray-900">{{ complaint.category || complaint.crimeType || 'N/A' }}</div>
+                    <div class="text-sm text-gray-900">{{ formatStatus(complaint.category || complaint.crimeType || 'N/A') }}</div>
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap">
                     <div class="text-sm text-gray-900">{{ complaint.userName }}</div>
@@ -177,7 +177,7 @@ import { of } from 'rxjs';
                     <div>
                       <h3 class="text-lg font-semibold text-gray-700 mb-2">Incident Details</h3>
                       <p class="text-gray-600"><span class="font-medium">Location:</span> {{ selectedComplaint.location || 'N/A' }}</p>
-                      <p class="text-gray-600"><span class="font-medium">Type:</span> {{ selectedComplaint.category || selectedComplaint.crimeType || 'N/A' }}</p>
+                      <p class="text-gray-600"><span class="font-medium">Type:</span> {{ formatStatus(selectedComplaint.category || selectedComplaint.crimeType || 'N/A') }}</p>
                       <p class="text-gray-600"><span class="font-medium">Priority:</span> {{ getPriorityLabel(selectedComplaint.priorityScore) }}</p>
                     </div>
                   </div>

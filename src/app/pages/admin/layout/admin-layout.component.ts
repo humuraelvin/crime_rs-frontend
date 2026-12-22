@@ -9,11 +9,13 @@ import { AuthMessageHandlerComponent } from '../../../shared/components/auth-mes
   imports: [CommonModule, RouterModule, AuthMessageHandlerComponent],
   template: `
     <app-auth-message-handler></app-auth-message-handler>
-    <div class="flex h-screen bg-gray-100">
+    <div class="flex min-h-full bg-gray-100">
       <!-- Sidebar -->
-      <div class="sidebar bg-white w-64 min-h-screen shadow-md hidden md:block">
+      <div class="sidebar bg-white w-64 shrink-0 shadow-md hidden md:block">
+        <div class="sticky top-16">
         <div class="p-4 border-b">
-          <h2 class="text-xl font-semibold text-gray-800">Admin Dashboard</h2>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-slate-400">Administration</p>
+          <h2 class="text-lg font-semibold text-gray-800">Control centre</h2>
         </div>
         <nav class="mt-2">
           <a routerLink="/admin/dashboard" routerLinkActive="bg-blue-50 text-blue-600" class="flex items-center px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600">
@@ -45,6 +47,7 @@ import { AuthMessageHandlerComponent } from '../../../shared/components/auth-mes
             Settings
           </a>
         </nav>
+        </div>
       </div>
 
       <!-- Mobile sidebar -->
@@ -93,26 +96,20 @@ import { AuthMessageHandlerComponent } from '../../../shared/components/auth-mes
 
       <!-- Main content -->
       <div class="flex-1 flex flex-col overflow-hidden">
-        <!-- Topbar -->
-        <header class="bg-white shadow">
+        <!-- Topbar (mobile only; the global nav covers desktop) -->
+        <header class="bg-white shadow-sm md:hidden">
           <div class="flex items-center justify-between p-4">
             <div class="flex items-center space-x-3">
-              <button class="md:hidden text-gray-500 hover:text-gray-700" (click)="toggleMobileSidebar()">
+              <button class="text-gray-500 hover:text-gray-700" (click)="toggleMobileSidebar()" aria-label="Open section menu">
                 <span class="material-icons">menu</span>
               </button>
-              <h1 class="text-xl font-semibold text-gray-800">Crime Reporting Admin</h1>
-            </div>
-            <div class="flex items-center space-x-4">
-              
-              <div class="relative">
-                
-              </div>
+              <h1 class="text-lg font-semibold text-gray-800">Administration</h1>
             </div>
           </div>
         </header>
 
         <!-- Page content -->
-        <main class="flex-1 overflow-auto p-6 bg-gray-100">
+        <main class="flex-1 bg-gray-100 p-4 sm:p-6">
           <router-outlet></router-outlet>
         </main>
       </div>

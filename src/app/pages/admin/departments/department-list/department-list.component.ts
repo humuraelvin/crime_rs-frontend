@@ -258,7 +258,7 @@ public List<DepartmentResponse> getAllDepartments() {
   }
   
   createDepartment(): void {
-    this.router.navigate(['/admin/departments/create']);
+    this.router.navigate(['/admin/departments/new']);
   }
   
   editDepartment(departmentId: number): void {

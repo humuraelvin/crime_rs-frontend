@@ -66,9 +66,12 @@ export interface ComplaintResponse {
   location: string;
   priorityScore: number;
   priority?: string;
+  assignedOfficerId?: number | null;
+  assignedOfficerName?: string | null;
   evidences?: Array<{
     id?: number;
     fileUrl: string;
+    fileName?: string;
     fileType?: string;
     uploadedAt?: string;
   }>;
@@ -220,11 +223,17 @@ export class ComplaintService {
             dateLastUpdated: dto.updatedAt || dto.dateLastUpdated || null,
             location: dto.location,
             priorityScore: dto.priorityScore || 0,
-            evidences: dto.evidenceFileNames?.map((fileName: string) => ({
-              fileUrl: `/uploads/${fileName}`,
-              fileType: null,
-              uploadedAt: null
-            })) || [],
+            priority: dto.priority,
+            assignedOfficerId: dto.assignedOfficerId,
+            assignedOfficerName: dto.assignedOfficerName,
+            evidences: Array.isArray(dto.evidences) && dto.evidences.length
+              ? dto.evidences
+              : (dto.evidenceFileNames?.map((fileName: string) => ({
+                  fileUrl: `/uploads/${fileName}`,
+                  fileName,
+                  fileType: null,
+                  uploadedAt: null
+                })) || []),
             comments: dto.comments || []
           };
         });
@@ -399,6 +408,11 @@ export class ComplaintService {
 
     let cleanUrl = fileUrl.trim();
 
+    // Files served by the app itself (demo placeholders, inline uploads) are used as-is.
+    if (/^(data:|blob:|https?:\/\/|\/?assets\/)/.test(cleanUrl)) {
+      return cleanUrl;
+    }
+
     if (cleanUrl.includes('\\')) {
       cleanUrl = cleanUrl.replace(/\\/g, '/');
     }
@@ -422,10 +436,7 @@ export class ComplaintService {
 
     const baseWithoutTrailingSlash = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;
 
-    const fullUrl = `${baseWithoutTrailingSlash}${cleanUrl}`;
-    console.log('Final image URL:', fullUrl);
-
-    return fullUrl;
+    return `${baseWithoutTrailingSlash}${cleanUrl}`;
   }
 
   getEvidenceFile(fileUrl: string): Observable<Blob> {

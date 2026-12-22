@@ -63,7 +63,7 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
                     <div class="text-sm font-medium text-gray-900">#{{ complaint.id }}</div>
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap">
-                    <div class="text-sm text-gray-900">{{ complaint.category || complaint.crimeType || 'Loading...' }}</div>
+                    <div class="text-sm text-gray-900">{{ formatStatus(complaint.category || complaint.crimeType || 'N/A') }}</div>
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap">
                     <div class="text-sm text-gray-900">{{ complaint.userName }}</div>
@@ -118,7 +118,8 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
           </div>
 
           <div *ngIf="filteredComplaints.length === 0" class="bg-white shadow-md rounded-lg p-8 text-center">
-            <p class="text-gray-500 mb-4">No complaints have been assigned to you yet.</p>
+            <span class="material-icons text-4xl text-gray-300 mb-2">assignment_turned_in</span>
+            <p class="text-gray-500 mb-4">No complaints match these filters, or none have been assigned to you yet.</p>
             <p class="text-gray-500">Check back later or contact your supervisor if you believe this is an error.</p>
           </div>
         </div>
@@ -180,7 +181,7 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
                   <div>
                     <h3 class="text-lg font-semibold text-gray-700 mb-2">Incident Details</h3>
                     <p class="text-gray-600"><span class="font-medium">Location:</span> {{ selectedComplaintForView.location || 'N/A' }}</p>
-                    <p class="text-gray-600"><span class="font-medium">Type:</span> {{ selectedComplaintForView.category || selectedComplaintForView.crimeType || 'N/A' }}</p>
+                    <p class="text-gray-600"><span class="font-medium">Type:</span> {{ formatStatus(selectedComplaintForView.category || selectedComplaintForView.crimeType || 'N/A') }}</p>
                     <p class="text-gray-600"><span class="font-medium">Priority:</span> {{ getPriorityLabel(selectedComplaintForView.priorityScore) }}</p>
                   </div>
                 </div>
@@ -199,18 +200,31 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
                       <div *ngIf="isImageFile(evidence.fileUrl)" class="mb-2">
                         <img
                           [src]="complaintService.getFileUrl(evidence.fileUrl)"
-                          [alt]="getFileName(evidence.fileUrl)"
+                          [alt]="evidence.fileName || getFileName(evidence.fileUrl)"
                           class="w-full h-auto rounded object-contain mb-2"
                           style="max-height: 200px;"
                           (error)="handleImageError($event)"
                         >
                       </div>
                       <div class="text-center">
-                        <p class="text-sm text-gray-500 mb-1">{{ getFileName(evidence.fileUrl) }}</p>
+                        <p class="text-sm text-gray-500 mb-1">{{ evidence.fileName || getFileName(evidence.fileUrl) }}</p>
                         <a [href]="complaintService.getFileUrl(evidence.fileUrl)" target="_blank" class="text-sm text-blue-600 hover:text-blue-800 font-medium">
                           View Full Size
                         </a>
                       </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div *ngIf="selectedComplaintForView.comments?.length" class="mb-6">
+                  <h3 class="text-lg font-semibold text-gray-700 mb-2">Case notes & comments</h3>
+                  <div class="space-y-3 max-h-64 overflow-y-auto pr-1">
+                    <div *ngFor="let comment of selectedComplaintForView.comments" class="bg-gray-50 p-3 rounded-lg">
+                      <div class="flex justify-between mb-1 text-sm">
+                        <span class="font-medium">{{ comment.authorName }}</span>
+                        <span class="text-gray-500">{{ formatDate(comment.createdAt) }}</span>
+                      </div>
+                      <p class="text-gray-700 text-sm">{{ comment.content }}</p>
                     </div>
                   </div>
                 </div>
@@ -534,8 +548,9 @@ export class AssignedComplaintsComponent implements OnInit {
 
   isImageFile(url: string): boolean {
     if (!url) return false;
-    const extension = this.getFileExtension(url).toLowerCase();
-    return ['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(extension);
+    if (url.startsWith('data:image')) return true;
+    const extension = this.getFileExtension(url.split('?')[0]).toLowerCase();
+    return ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'].includes(extension);
   }
 
   getFileExtension(url: string): string {
@@ -630,103 +645,16 @@ export class AssignedComplaintsComponent implements OnInit {
 
   // Process the evidences in the complaint data
   private processEvidences(complaint: any): void {
-    // Initialize evidences array if it's null
-    if (!complaint.evidences) {
-      complaint.evidences = [];
-    }
-
-    // Check if we should add the drugs.jpeg for complaint #8
-    const isDrugsComplaint = complaint.id === 8;
-    const hasDrugsEvidence = complaint.evidences.some((e: any) =>
-      e.fileUrl && (e.fileUrl.includes('drugs.jpeg') || this.getFileName(e.fileUrl).includes('drugs.jpeg')));
-
-    // For complaint #8, ensure we have the drugs.jpeg evidence
-    if (isDrugsComplaint && !hasDrugsEvidence) {
-      // Add drugs.jpeg evidence which is mentioned in the console
-      const drugsJpegPath = this.mapKnownFilenamesToPaths('drugs.jpeg');
-      complaint.evidences.push({
-        fileUrl: drugsJpegPath,
-        fileType: 'JPEG',
-        uploadedAt: complaint.updatedAt || complaint.createdAt || new Date().toISOString()
-      });
-    }
-
-    // If we have evidenceFileNames but those files aren't in evidences, add them
-    if (complaint.evidenceFileNames && Array.isArray(complaint.evidenceFileNames) && complaint.evidenceFileNames.length > 0) {
-      // Add missing evidence files from evidenceFileNames
+    complaint.evidences = Array.isArray(complaint.evidences) ? complaint.evidences : [];
+    if (Array.isArray(complaint.evidenceFileNames)) {
       complaint.evidenceFileNames.forEach((fileName: string) => {
-        // Check if this file is already in the evidences array by name
-        const fileBaseName = this.getFileName(fileName);
-        const alreadyExists = complaint.evidences.some((e: any) =>
-          this.getFileName(e.fileUrl) === fileBaseName);
-
-        if (!alreadyExists) {
-          // Map the filename to known paths
-          const mappedPath = this.mapKnownFilenamesToPaths(fileName);
-
-          // Add a new evidence object
-          complaint.evidences.push({
-            fileUrl: mappedPath,
-            fileType: this.getFileExtension(mappedPath).toUpperCase(),
-            uploadedAt: complaint.updatedAt || complaint.createdAt || new Date().toISOString()
-          });
+        if (!complaint.evidences.some((e: any) => e.fileUrl === fileName || e.fileName === fileName)) {
+          complaint.evidences.push({ fileUrl: fileName, fileName, uploadedAt: complaint.updatedAt || complaint.createdAt });
         }
       });
     }
-
-    // If we have evidences, make sure the URLs are properly formatted
-    if (complaint.evidences.length > 0) {
-      complaint.evidences.forEach((evidence: any) => {
-        if (evidence.fileUrl) {
-          // Get just the filename
-          const parts = evidence.fileUrl.split('/');
-          const filename = parts[parts.length - 1];
-
-          // If this is a known file, map it to its proper path
-          evidence.fileUrl = this.mapKnownFilenamesToPaths(filename);
-        }
-      });
-    }
-
-    // Remove duplicates based on fileUrl
-    const uniqueEvidences: any[] = [];
-    const seenUrls = new Set<string>();
-
-    complaint.evidences.forEach((evidence: any) => {
-      if (evidence.fileUrl) {
-        const normalizedUrl = this.getFileName(evidence.fileUrl);
-        if (!seenUrls.has(normalizedUrl)) {
-          seenUrls.add(normalizedUrl);
-          uniqueEvidences.push(evidence);
-        }
-      }
-    });
-
-    // Replace the evidences array with the deduplicated one
-    complaint.evidences = uniqueEvidences;
   }
 
-  // Manually map simple filenames to actual paths from database evidence table
-  private mapKnownFilenamesToPaths(filename: string): string {
-    const knownFiles: Record<string, string> = {
-      'download.jpeg': '/uploads/2025-04-12_18-09-02_d9e6ee52-3a03-4925-9401-fa0da0468e3e.jpeg',
-      'steal_crime.jpeg': '/uploads/2025-04-12_17-51-45_f2f56232-0017-43df-b7f5-2ba09d1ac7b6.jpeg',
-      'assualt.jpeg': '/uploads/2025-04-13_00-14-23_ad3eb394-f74f-4dfc-b7a6-817223f09818.jpeg',
-      'fraud.png': '/uploads/2025-04-14_21-53-09_2fb59fe1-4336-435e-bf42-10bad8c5220c.png',
-      'drugs.jpeg': '/uploads/2025-04-14_22-00-05_bb6db602-add8-46f2-86b5-d8d38d1f69b0.jpeg'
-    };
-
-    // Check if this is a known file
-    if (filename && knownFiles[filename]) {
-      console.log(`Mapped ${filename} to ${knownFiles[filename]}`);
-      return knownFiles[filename];
-    }
-
-    // Just return the original if no match
-    return filename;
-  }
-
-  // Update paged complaints based on current page and page size
   updatePagedComplaints(): void {
     const start = this.currentPage * this.pageSize;
     const end = start + this.pageSize;

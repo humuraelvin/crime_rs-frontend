@@ -1,139 +1,121 @@
-<nav class="bg-gray-800">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-16">
-      <!-- Logo and Main navigation -->
-      <div class="flex items-center">
-        <div class="flex-shrink-0">
-          <a routerLink="/" class="flex items-center">
-            <span class="material-icons text-blue-500 mr-2">security</span>
-            <span class="text-white font-medium text-lg">{{ 'app.title' | translate }}</span>
+<header class="site-header">
+  <nav class="bg-navy-900 text-white shadow-lg" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <a routerLink="/" class="flex items-center gap-3 shrink-0 group" aria-label="Crime Reporting System home">
+          <span class="brand-mark">
+            <span class="material-icons" aria-hidden="true">shield</span>
+          </span>
+          <span class="leading-tight">
+            <span class="block font-semibold text-[15px] tracking-tight">{{ 'app.title' | translate }}</span>
+            <span class="hidden sm:block text-[11px] uppercase tracking-[0.18em] text-navy-200">Civic safety portal</span>
+          </span>
+        </a>
+
+        <!-- Desktop links -->
+        <div class="hidden lg:flex items-center gap-1 ml-8" *ngIf="isAuthenticated()">
+          <a *ngFor="let item of visibleItems"
+             [routerLink]="item.route"
+             routerLinkActive="nav-link-active"
+             [routerLinkActiveOptions]="{ exact: !!item.exact }"
+             class="nav-link">
+            <span class="material-icons text-[18px]" aria-hidden="true">{{ item.icon }}</span>
+            <span>{{ item.label | translate }}</span>
           </a>
         </div>
-        <!-- Desktop Menu -->
-        <div class="hidden md:block">
-          <div class="ml-10 flex items-baseline space-x-4">
-            <ng-container *ngIf="isAuthenticated()">
-              <ng-container *ngFor="let item of navItems">
-                <a *ngIf="canShowNavItem(item)" 
-                  [routerLink]="item.route" 
-                  routerLinkActive="bg-gray-900 text-white"
-                  [routerLinkActiveOptions]="{exact: item.route === '/dashboard'}"
-                  class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium flex items-center">
-                  <span class="material-icons mr-1 text-sm">{{ item.icon }}</span>
-                  {{ item.label | translate }}
-                </a>
-              </ng-container>
-            </ng-container>
-          </div>
-        </div>
-      </div>
 
-      <!-- Right side menu (user) -->
-      <div class="hidden md:block">
-        <div class="ml-4 flex items-center md:ml-6">
-          <!-- Language Selector -->
-          <app-language-selector class="mr-4"></app-language-selector>
-          
-          <!-- User menu -->
-          <div class="ml-3 relative">
-            <!-- Not logged in -->
-            <div *ngIf="!isAuthenticated()" class="flex space-x-2">
-              <a routerLink="/auth/login" class="bg-gray-700 text-white px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-600">
-                {{ 'nav.login' | translate }}
-              </a>
-              <a routerLink="/auth/register" class="bg-blue-600 text-white px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-500">
-                {{ 'nav.register' | translate }}
-              </a>
-            </div>
+        <!-- Right side -->
+        <div class="hidden lg:flex items-center gap-3">
+          <app-language-selector></app-language-selector>
 
-            <!-- Logged in - User menu dropdown -->
-            <div *ngIf="isAuthenticated()">
-              <button type="button" (click)="toggleUserMenu($event)" class="max-w-xs bg-gray-800 rounded-full flex items-center text-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
-                <span class="sr-only">Open user menu</span>
-                <span class="material-icons text-gray-300 hover:text-white p-1 rounded-full">account_circle</span>
-                <span class="text-gray-300 ml-1 hidden lg:block">{{ user?.firstName || user?.email }}</span>
-                <span class="material-icons text-gray-300 text-sm">{{ isUserMenuOpen ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}</span>
+          <ng-container *ngIf="!isAuthenticated(); else userMenu">
+            <a routerLink="/auth/login" class="btn-ghost">{{ 'nav.login' | translate }}</a>
+            <a routerLink="/auth/register" class="btn-accent">{{ 'nav.register' | translate }}</a>
+          </ng-container>
+
+          <ng-template #userMenu>
+            <div class="relative">
+              <button type="button" (click)="toggleUserMenu($event)"
+                      class="user-button"
+                      [attr.aria-expanded]="isUserMenuOpen" aria-haspopup="menu">
+                <span class="avatar">{{ initials }}</span>
+                <span class="text-left leading-tight hidden xl:block">
+                  <span class="block text-sm font-medium">{{ user?.firstName }} {{ user?.lastName }}</span>
+                  <span class="block text-[11px] text-navy-200">{{ roleLabel }}</span>
+                </span>
+                <span class="material-icons text-navy-200 text-[20px]" aria-hidden="true">{{ isUserMenuOpen ? 'expand_less' : 'expand_more' }}</span>
               </button>
 
-              <!-- User Dropdown Menu -->
-              <div *ngIf="isUserMenuOpen" class="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg py-1 bg-white ring-1 ring-black ring-opacity-5 focus:outline-none z-50">
-                <a routerLink="/profile" (click)="closeMenus()" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                  <span class="material-icons mr-2 text-gray-500 align-middle text-sm">person</span>
+              <div *ngIf="isUserMenuOpen" role="menu"
+                   class="absolute right-0 mt-2 w-60 rounded-xl bg-white text-slate-800 shadow-xl ring-1 ring-black/5 overflow-hidden z-50">
+                <div class="px-4 py-3 border-b border-slate-100">
+                  <p class="text-sm font-semibold truncate">{{ user?.firstName }} {{ user?.lastName }}</p>
+                  <p class="text-xs text-slate-500 truncate">{{ user?.email }}</p>
+                </div>
+                <a routerLink="/profile" role="menuitem" class="menu-item">
+                  <span class="material-icons text-[18px] text-slate-400" aria-hidden="true">person</span>
                   {{ 'nav.profile' | translate }}
                 </a>
-                <button (click)="logout()" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                  <span class="material-icons mr-2 text-gray-500 align-middle text-sm">logout</span>
+                <a routerLink="/profile/change-password" role="menuitem" class="menu-item">
+                  <span class="material-icons text-[18px] text-slate-400" aria-hidden="true">lock</span>
+                  Change password
+                </a>
+                <button type="button" (click)="logout()" role="menuitem" class="menu-item w-full text-left border-t border-slate-100">
+                  <span class="material-icons text-[18px] text-slate-400" aria-hidden="true">logout</span>
                   {{ 'nav.logout' | translate }}
                 </button>
               </div>
             </div>
+          </ng-template>
+        </div>
+
+        <!-- Mobile toggle -->
+        <button type="button" (click)="toggleMobileMenu()"
+                class="lg:hidden inline-flex items-center justify-center p-2 rounded-md text-navy-100 hover:text-white hover:bg-navy-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                [attr.aria-expanded]="isMobileMenuOpen" aria-controls="mobile-menu">
+          <span class="sr-only">Toggle menu</span>
+          <span class="material-icons" aria-hidden="true">{{ isMobileMenuOpen ? 'close' : 'menu' }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" *ngIf="isMobileMenuOpen" class="lg:hidden border-t border-navy-800 bg-navy-900">
+      <div class="px-3 pt-3 pb-3 space-y-1" *ngIf="isAuthenticated()">
+        <a *ngFor="let item of visibleItems"
+           [routerLink]="item.route"
+           routerLinkActive="nav-link-active"
+           [routerLinkActiveOptions]="{ exact: !!item.exact }"
+           class="nav-link w-full">
+          <span class="material-icons text-[18px]" aria-hidden="true">{{ item.icon }}</span>
+          <span>{{ item.label | translate }}</span>
+        </a>
+      </div>
+
+      <div class="px-4 py-3 border-t border-navy-800 flex items-center justify-between">
+        <span class="text-xs uppercase tracking-wider text-navy-200">Language</span>
+        <app-language-selector></app-language-selector>
+      </div>
+
+      <div *ngIf="isAuthenticated()" class="px-4 py-4 border-t border-navy-800">
+        <div class="flex items-center gap-3">
+          <span class="avatar">{{ initials }}</span>
+          <div class="min-w-0">
+            <p class="text-sm font-medium truncate">{{ user?.firstName }} {{ user?.lastName }}</p>
+            <p class="text-xs text-navy-200 truncate">{{ user?.email }} · {{ roleLabel }}</p>
           </div>
         </div>
-      </div>
-
-      <!-- Mobile menu button -->
-      <div class="-mr-2 flex md:hidden">
-        <button type="button" (click)="toggleMobileMenu()" class="bg-gray-800 inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
-          <span class="sr-only">Open main menu</span>
-          <span class="material-icons">{{ isMobileMenuOpen ? 'close' : 'menu' }}</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Mobile menu -->
-  <div *ngIf="isMobileMenuOpen" class="md:hidden">
-    <!-- Navigation Items -->
-    <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-      <ng-container *ngIf="isAuthenticated()">
-        <ng-container *ngFor="let item of navItems">
-          <a *ngIf="canShowNavItem(item)" 
-            [routerLink]="item.route" 
-            routerLinkActive="bg-gray-900 text-white"
-            [routerLinkActiveOptions]="{exact: item.route === '/dashboard'}"
-            (click)="closeMenus()"
-            class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">
-            <span class="material-icons mr-2 align-middle">{{ item.icon }}</span>
-            {{ item.label | translate }}
-          </a>
-        </ng-container>
-      </ng-container>
-    </div>
-
-    <!-- Language Selector for mobile -->
-    <div class="px-5 py-2 border-t border-gray-700">
-      <app-language-selector></app-language-selector>
-    </div>
-
-    <!-- Profile dropdown for mobile -->
-    <div *ngIf="isAuthenticated()" class="pt-4 pb-3 border-t border-gray-700">
-      <div class="flex items-center px-5">
-        <div class="flex-shrink-0">
-          <span class="material-icons text-gray-300">account_circle</span>
-        </div>
-        <div class="ml-3">
-          <div class="text-base font-medium leading-none text-white">{{ user?.firstName }} {{ user?.lastName }}</div>
-          <div class="text-sm font-medium leading-none text-gray-400 mt-1">{{ user?.email }}</div>
+        <div class="mt-3 grid grid-cols-2 gap-2">
+          <a routerLink="/profile" class="btn-ghost justify-center">{{ 'nav.profile' | translate }}</a>
+          <button type="button" (click)="logout()" class="btn-accent justify-center">{{ 'nav.logout' | translate }}</button>
         </div>
       </div>
-      <div class="mt-3 px-2 space-y-1">
-        <a routerLink="/profile" (click)="closeMenus()" class="block px-3 py-2 rounded-md text-base font-medium text-gray-400 hover:text-white hover:bg-gray-700">
-          <span class="material-icons mr-2 align-middle">person</span> {{ 'nav.profile' | translate }}
-        </a>
-        <button (click)="logout()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-400 hover:text-white hover:bg-gray-700">
-          <span class="material-icons mr-2 align-middle">logout</span> {{ 'nav.logout' | translate }}
-        </button>
+
+      <div *ngIf="!isAuthenticated()" class="px-4 py-4 border-t border-navy-800 grid grid-cols-2 gap-2">
+        <a routerLink="/auth/login" class="btn-ghost justify-center">{{ 'nav.login' | translate }}</a>
+        <a routerLink="/auth/register" class="btn-accent justify-center">{{ 'nav.register' | translate }}</a>
       </div>
     </div>
-
-    <!-- Login/Register for mobile -->
-    <div *ngIf="!isAuthenticated()" class="px-5 py-4 border-t border-gray-700 flex flex-col space-y-3">
-      <a routerLink="/auth/login" (click)="closeMenus()" class="bg-gray-700 text-white px-3 py-2 rounded-md text-base font-medium hover:bg-gray-600 text-center">
-        {{ 'nav.login' | translate }}
-      </a>
-      <a routerLink="/auth/register" (click)="closeMenus()" class="bg-blue-600 text-white px-3 py-2 rounded-md text-base font-medium hover:bg-blue-500 text-center">
-        {{ 'nav.register' | translate }}
-      </a>
-    </div>
-  </div>
-</nav> 
+  </nav>
+</header>

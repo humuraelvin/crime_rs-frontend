@@ -1,7 +1,6 @@
 {
-  "app.title": "Police & Crime Management System",
+  "app.title": "Crime Reporting System",
   "app.welcome": "Welcome to the Police & Crime Management System",
-
   "nav.home": "Home",
   "nav.complaints": "Complaints",
   "nav.report": "Report Crime",
@@ -12,12 +11,10 @@
   "nav.logout": "Logout",
   "nav.admin": "Admin Panel",
   "nav.police": "Police Dashboard",
-
   "auth.welcomeBack": "Welcome Back",
   "auth.signInAccount": "Sign in to your account",
   "auth.createAccount": "Create an account",
   "auth.signIn": "Sign In",
-
   "complaint.title": "Complaints",
   "complaint.create": "Report a Crime",
   "complaint.edit": "Edit Complaint",
@@ -49,7 +46,6 @@
   "complaint.add_evidence": "Add Evidence",
   "complaint.remove_evidence": "Remove",
   "complaint.id": "ID",
-
   "crimeTypes.theft": "Theft",
   "crimeTypes.assault": "Assault",
   "crimeTypes.burglary": "Burglary",
@@ -58,7 +54,6 @@
   "crimeTypes.harassment": "Harassment",
   "crimeTypes.drugRelated": "Drug Related",
   "crimeTypes.other": "Other",
-
   "validation.crimeTypeRequired": "Crime type is required",
   "validation.locationRequired": "Location is required",
   "validation.descriptionRequired": "Description is required",
@@ -80,7 +75,6 @@
   "validation.phoneInvalid": "Please enter a valid phone number",
   "validation.codeRequired": "Verification code is required",
   "validation.codeInvalid": "Verification code must be a 6-digit number",
-
   "actions.cancel": "Cancel",
   "actions.remove": "Remove",
   "actions.changeFile": "Change file",
@@ -102,7 +96,6 @@
   "actions.verify": "Verify",
   "actions.skip": "Skip for now",
   "actions.resend": "Resend Code",
-
   "auth.login": "Login",
   "auth.loginTitle": "Login to your account",
   "auth.loginSubtitle": "Enter your credentials to access your account",
@@ -126,8 +119,7 @@
   "auth.mfaCode": "Verification Code",
   "auth.scan": "Scan the QR code with your authenticator app",
   "auth.enterCode": "Enter the verification code from your authenticator app",
-
-  "search.allTypes": "All Crime Types",
+  "search.allTypes": "All Types",
   "status.submitted": "Submitted",
   "status.under_review": "Under Review",
   "status.assigned": "Assigned",
@@ -135,7 +127,6 @@
   "status.resolved": "Resolved",
   "status.rejected": "Rejected",
   "status.closed": "Closed",
-
   "messages.loading": "Loading...",
   "messages.success": "Success!",
   "messages.error": "Error!",
@@ -168,14 +159,12 @@
   "messages.profileLoadFailed": "Failed to load the latest profile data.",
   "messages.emailMissing": "Email parameter is missing",
   "messages.mfaSetupFailed": "Failed to generate MFA setup. Please try again.",
-
   "messages.passwordResetRequestSuccess": "Reset code has been sent to your email address",
   "messages.passwordResetRequestFailed": "Reset request failed. Please check your email and try again.",
   "messages.passwordResetCodeVerified": "Code verified successfully. Please enter your new password.",
   "messages.passwordResetCodeInvalid": "Invalid verification code. Please try again.",
   "messages.passwordResetSuccess": "Your password has been reset successfully. You can now log in.",
   "messages.passwordResetFailed": "Password reset failed. Please try again.",
-
   "profile.title": "My Profile",
   "profile.personalInfo": "Personal Information",
   "profile.updateInfo": "Edit Profile",
@@ -193,7 +182,6 @@
   "profile.notProvided": "Not provided",
   "profile.refreshProfile": "Refresh Profile",
   "profile.addressReadOnly": "Address updates are not supported yet. This field is view-only.",
-
   "dashboard.title": "Dashboard",
   "dashboard.welcomeHeader": "Welcome to Police & Crime Management System",
   "dashboard.welcomeMessage": "As a citizen, you can report crimes, view your submitted complaints, and track their status.",
@@ -213,8 +201,7 @@
   "dashboard.stats.inProgressComplaints": "In Progress Complaints",
   "dashboard.recentComplaints": "Recent Complaints",
   "dashboard.viewAll": "View All",
-
-  "home.hero.title": "Police & Crime Management System",
+  "home.hero.title": "Crime Reporting System",
   "home.hero.subtitle": "Secure. Efficient. Transparent. Report incidents with confidence.",
   "home.hero.tagline": "Empowering Communities, One Report at a Time",
   "home.features.title": "Core Features",
@@ -247,24 +234,20 @@
   "home.support.title": "Need Help?",
   "home.support.description": "Reach out to our team via email at",
   "home.support.email": "support@crimereporting.com",
-  "home.footer.copyright": "© {{year}} Police & Crime Management System. All rights reserved.",
+  "home.footer.copyright": "© {{year}} Crime Reporting System. All rights reserved.",
   "home.footer.developedBy": "Developed with ❤️ by",
   "home.footer.developerName": "Elvin Humura",
-
   "language.en": "English",
   "language.fr": "French",
   "language.rw": "Kinyarwanda",
-
   "auth.twoFactorExplanation": "To enhance the security of your account, we use email verification. You will receive a verification code via email each time you log in.",
   "auth.emailVerificationCode": "Email Verification Code",
   "auth.verificationCodeSent": "A verification code has been sent to your email. Please check your inbox and spam folders.",
   "auth.checkEmailForCode": "Please check your email for the 6-digit verification code.",
   "auth.resendCode": "Didn't receive the code? Resend",
-
   "messages.codeSent": "Verification code has been sent to your email",
   "messages.errorResendingCode": "Error sending verification code. Please try again.",
   "messages.invalidVerificationCode": "Invalid verification code. Please try again.",
-
   "forgotPassword.title": "Forgot Password",
   "forgotPassword.enterEmail": "Enter your email address and we'll send you a 6-digit code to reset your password.",
   "forgotPassword.enterCode": "Please enter the 6-digit code sent to your email.",
@@ -278,7 +261,6 @@
   "forgotPassword.resetPassword": "Reset Password",
   "forgotPassword.rememberPassword": "Remember your password?",
   "forgotPassword.backToLogin": "Back to Login",
-
   "pagination": {
     "previous": "Previous",
     "next": "Next",
@@ -332,5 +314,10 @@
   "search.allRanks": "All Ranks",
   "search.allRoles": "All Roles",
   "search.allStatuses": "All Statuses",
-  "search.allTypes": "All Types"
+  "nav.assigned": "Assigned",
+  "nav.myCases": "My cases",
+  "nav.officers": "Officers",
+  "nav.departments": "Departments",
+  "nav.users": "Users",
+  "nav.reports": "Reports"
 }

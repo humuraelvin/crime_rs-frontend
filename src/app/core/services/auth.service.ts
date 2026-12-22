@@ -389,13 +389,7 @@ export class AuthService {
   getUserProfile(): Observable<User> {
     return this.http.get<User>(`${environment.apiUrl}/auth/users/profile`)
       .pipe(
-        tap(userData => {
-          const user = { ...this.currentUserValue, ...userData };
-          if (this.isBrowser) {
-            localStorage.setItem('currentUser', JSON.stringify(user));
-          }
-          this.currentUserSubject.next(user);
-        }),
+        tap(userData => this.mergeProfile(userData)),
         catchError(error => {
           return throwError(() => new Error(error.error?.message || 'Failed to fetch profile'));
         })
@@ -562,13 +556,7 @@ export class AuthService {
     
     this.http.get<User>(`${environment.apiUrl}/auth/users/profile`)
       .pipe(
-        tap(userData => {
-          const user = { ...this.currentUserValue, ...userData };
-          if (this.isBrowser) {
-            localStorage.setItem('currentUser', JSON.stringify(user));
-          }
-          this.currentUserSubject.next(user);
-        }),
+        tap(userData => this.mergeProfile(userData)),
         catchError(error => {
           console.error('Silent profile refresh failed:', error);
           return throwError(() => new Error('Failed to fetch profile'));
@@ -579,5 +567,33 @@ export class AuthService {
 
   public getTokenService(): AuthTokenService {
     return this.authTokenService;
+  }
+
+  /**
+   * Merge freshly fetched profile data into the current user, but only when it
+   * belongs to the account that is currently signed in (a stale request from a
+   * previous session must never overwrite a newer login).
+   */
+  private mergeProfile(userData: User): void {
+    const current = this.currentUserValue;
+    if (!current || (userData?.id && current.id && userData.id !== current.id)) {
+      return;
+    }
+    const user = { ...current, ...userData, accessToken: current.accessToken, refreshToken: current.refreshToken };
+    if (this.isBrowser) {
+      localStorage.setItem('currentUser', JSON.stringify(user));
+    }
+    this.currentUserSubject.next(user);
+  }
+
+  /** Drop the local session without navigating or notifying (used before switching accounts). */
+  public clearSession(): void {
+    this.stopRefreshTokenTimer();
+    if (this.isBrowser) {
+      localStorage.removeItem('currentUser');
+      localStorage.removeItem('access_token');
+      localStorage.removeItem('refresh_token');
+    }
+    this.currentUserSubject.next(null);
   }
 } 

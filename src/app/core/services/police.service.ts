@@ -47,6 +47,9 @@ export interface AssignedComplaint {
   location: string;
   priorityScore: number;
   evidences?: any[];
+  comments?: any[];
+  assignedOfficerId?: number | null;
+  assignedOfficerName?: string | null;
 }
 
 @Injectable({

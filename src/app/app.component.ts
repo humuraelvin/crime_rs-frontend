@@ -7,14 +7,16 @@ import { AuthService } from './core/services/auth.service';
 import { AuthTokenService } from './core/services/auth-token.service';
 import { isPlatformBrowser } from '@angular/common';
 import { TitleService } from './core/services/title.service';
+import { DemoBannerComponent } from './core/demo/demo-banner.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, NavComponent],
+  imports: [RouterOutlet, NavComponent, DemoBannerComponent],
   template: `
     <div class="app-container">
       <app-nav></app-nav>
+      <app-demo-banner></app-demo-banner>
       <main class="main-content">
         <router-outlet></router-outlet>
       </main>
@@ -28,8 +30,12 @@ import { TitleService } from './core/services/title.service';
     }
     .main-content {
       flex: 1;
-      background-color: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      background-color: #f8fafc;
     }
+    .main-content > * { flex: 1; }
+    .main-content > router-outlet { flex: 0 0 0; }
   `]
 })
 export class AppComponent implements OnInit {
@@ -47,21 +53,17 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit() {
-    // Clear any existing toasts
     if (this.isBrowser) {
       this.toastr.clear();
     }
-    
-    // Load current language
+
     const currentLang = this.translationService.getCurrentLanguage();
     this.translationService.loadTranslations(currentLang).subscribe();
-    
-    // If user is logged in, refresh their profile silently
+
     if (this.isBrowser && this.authTokenService.isAuthenticated()) {
       this.authService.refreshUserProfile();
     }
-    
-    // Initialize title service to update page titles
+
     this.titleService.init();
   }
 }

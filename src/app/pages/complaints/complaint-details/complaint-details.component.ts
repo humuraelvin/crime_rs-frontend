@@ -85,7 +85,8 @@ import { environment } from '@environments/environment';
             <div>
               <h3 class="text-lg font-semibold text-gray-700 mb-2">Incident Details</h3>
               <p class="text-gray-600"><span class="font-medium">Location:</span> {{ complaint.location || 'N/A' }}</p>
-              <p class="text-gray-600"><span class="font-medium">Description:</span> {{ complaint.crimeType || 'N/A' }}</p>
+              <p class="text-gray-600"><span class="font-medium">Type:</span> {{ formatStatus(complaint.crimeType) || 'N/A' }}</p>
+              <p *ngIf="complaint.assignedOfficerName" class="text-gray-600"><span class="font-medium">Assigned officer:</span> {{ complaint.assignedOfficerName }}</p>
               <p class="text-gray-600"><span class="font-medium">Priority:</span> {{ getPriorityLabel(complaint.priorityScore) }}</p>
             </div>
           </div>
@@ -101,41 +102,37 @@ import { environment } from '@environments/environment';
             <h3 class="text-lg font-semibold text-gray-700 mb-2">Evidence & Attachments</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <div *ngFor="let evidence of complaint.evidences" class="border rounded-lg overflow-hidden bg-gray-50">
-                <div *ngIf="isImageFile(evidence.fileUrl)" class="relative p-2">
-                  <!-- Debug info - show full URL -->
-                  <p class="text-xs text-gray-400 mb-1">Raw URL: {{evidence.fileUrl}}</p>
-                  <p class="text-xs text-gray-400 mb-1">Final URL: {{complaintService.getFileUrl(evidence.fileUrl)}}</p>
-                  
+                <div *ngIf="isImageFile(evidence)" class="relative p-2">
                   <div class="w-full h-64 flex items-center justify-center bg-gray-100">
                     <img 
                       [src]="complaintService.getFileUrl(evidence.fileUrl)" 
-                      [alt]="getFileName(evidence.fileUrl)"
+                      [alt]="getFileName(evidence)"
                       class="max-w-full max-h-full object-contain border rounded"
-                      (click)="openImageInNewTab(evidence.fileUrl)"
+                      (click)="openImageInNewTab(evidence.fileUrl)" (keydown.enter)="openImageInNewTab(evidence.fileUrl)" tabindex="0"
                       style="cursor: pointer;"
                       (error)="handleImageError($event)"
                     >
                   </div>
                 </div>
-                <div *ngIf="!isImageFile(evidence.fileUrl)" class="p-4 flex items-center justify-center">
+                <div *ngIf="!isImageFile(evidence)" class="p-4 flex items-center justify-center">
                   <div class="text-center">
                     <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                     </svg>
-                    <p class="mt-1 text-sm text-gray-500">{{getFileName(evidence.fileUrl)}}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{getFileName(evidence)}}</p>
                   </div>
                 </div>
                 <div class="p-3 border-t bg-white">
                   <div class="flex justify-between items-center">
                     <div class="text-sm text-gray-500">
-                      <p class="font-medium">{{getFileType(evidence.fileUrl)}}</p>
+                      <p class="font-medium">{{getFileType(evidence)}}</p>
                       <p class="text-xs">{{evidence.uploadedAt ? (evidence.uploadedAt | date:'medium') : 'N/A'}}</p>
                     </div>
                     <a 
                       [href]="complaintService.getFileUrl(evidence.fileUrl)" 
                       target="_blank" 
                       class="text-sm text-blue-600 hover:text-blue-800 font-medium"
-                      [download]="getFileName(evidence.fileUrl)"
+                      [download]="getFileName(evidence)"
                     >
                       Download
                     </a>
@@ -202,7 +199,7 @@ export class ComplaintDetailsComponent implements OnInit {
   complaintId!: number;
   newComment = '';
   showStatusDropdown = false;
-  availableStatuses = ['PENDING', 'UNDER_INVESTIGATION', 'RESOLVED', 'REJECTED'];
+  availableStatuses = ['UNDER_REVIEW', 'ASSIGNED', 'INVESTIGATING', 'PENDING_EVIDENCE', 'RESOLVED', 'REJECTED', 'CLOSED'];
   isAdminRoute = false;
   
   constructor(
@@ -305,45 +302,15 @@ export class ComplaintDetailsComponent implements OnInit {
         console.log('Raw complaint data:', data);
         
         // Handle evidences specifically
-        if (data.evidences === null) {
-          data.evidences = [];
-        }
-        
-        if (data.evidenceFileNames && Array.isArray(data.evidenceFileNames) && data.evidenceFileNames.length > 0) {
-          // If we have file names but no evidences array, create one
-          if (!data.evidences) {
-            data.evidences = [];
-          }
-          
-          // Add any missing evidence files
+        data.evidences = Array.isArray(data.evidences) ? data.evidences : [];
+        if (Array.isArray(data.evidenceFileNames)) {
           data.evidenceFileNames.forEach((fileName: string) => {
-            if (!data.evidences.find((e: any) => e.fileUrl === fileName)) {
-              // Map the filename to known paths from database
-              const mappedPath = this.mapKnownFilenamesToPaths(fileName);
-              
-              data.evidences.push({
-                fileUrl: mappedPath,
-                fileType: this.getFileType(mappedPath),
-                uploadedAt: data.updatedAt || data.createdAt
-              });
+            if (!data.evidences.some((e: any) => e.fileUrl === fileName || e.fileName === fileName)) {
+              data.evidences.push({ fileUrl: fileName, fileName, uploadedAt: data.updatedAt || data.createdAt });
             }
           });
         }
-        
-        // Map fileUrls in existing evidences too
-        if (data.evidences && data.evidences.length > 0) {
-          data.evidences.forEach((evidence: any) => {
-            if (evidence.fileUrl) {
-              // Get just the filename
-              const parts = evidence.fileUrl.split('/');
-              const filename = parts[parts.length - 1];
-              
-              // Try to map it to a known path
-              evidence.fileUrl = this.mapKnownFilenamesToPaths(filename);
-            }
-          });
-        }
-        
+
         this.complaint = this.mapComplaintData(data);
         console.log('Processed complaint:', this.complaint);
         this.loading = false;
@@ -485,58 +452,61 @@ export class ComplaintDetailsComponent implements OnInit {
     return this.complaintService.getFileUrl(url);
   }
   
-  getFileName(url: string): string {
+  getFileName(evidence: any): string {
+    if (!evidence) return 'Attachment';
+    if (typeof evidence === 'object') {
+      if (evidence.fileName) return evidence.fileName;
+      evidence = evidence.fileUrl;
+    }
+    const url = String(evidence || '');
     if (!url) return 'Attachment';
-    
-    // Remove any URL parameters
-    url = url.split('?')[0];
-    
-    // Handle both path formats:
-    // 1. /uploads/filename.jpg
-    // 2. http://domain.com/path/filename.jpg
-    const parts = url.split('/');
+    if (url.startsWith('data:')) return 'Uploaded image';
+    const parts = url.split('?')[0].split('/');
     return parts[parts.length - 1];
   }
-  
-  getFileType(url: string): string {
-    const extension = this.getFileExtension(url).toLowerCase();
+
+  getFileType(evidence: any): string {
+    const mime: string = typeof evidence === 'object' ? evidence?.fileType || '' : '';
+    if (mime.startsWith('image/')) return mime.replace('image/', '').toUpperCase() + ' Image';
+    if (mime === 'application/pdf') return 'PDF Document';
+    const extension = this.getFileExtension(this.getFileName(evidence)).toLowerCase();
     switch (extension) {
       case 'jpg':
       case 'jpeg':
         return 'JPEG Image';
       case 'png':
         return 'PNG Image';
+      case 'svg':
+        return 'SVG Image';
       case 'pdf':
         return 'PDF Document';
       case 'doc':
       case 'docx':
         return 'Word Document';
       default:
-        return extension.toUpperCase() + ' File';
+        return extension ? extension.toUpperCase() + ' File' : 'File';
     }
   }
-  
+
   getFileExtension(url: string): string {
+    if (!url || !url.includes('.')) return '';
     return url.split('.').pop() || '';
   }
-  
+
   openImageInNewTab(url: string): void {
-    // Clean the URL
     if (!url) return;
-    
-    // Get the direct URL to the image
-    const imageUrl = this.complaintService.getFileUrl(url);
-    console.log('Opening image in new tab:', imageUrl);
-    
-    // Just open the URL directly - the uploads are publicly accessible
-    window.open(imageUrl, '_blank');
+    window.open(this.complaintService.getFileUrl(url), '_blank');
   }
-  
-  isImageFile(url: string): boolean {
-    const extension = this.getFileExtension(url).toLowerCase();
-    return ['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(extension);
+
+  isImageFile(evidence: any): boolean {
+    if (!evidence) return false;
+    const url: string = typeof evidence === 'object' ? evidence.fileUrl || '' : String(evidence);
+    const mime: string = typeof evidence === 'object' ? evidence.fileType || '' : '';
+    if (url.startsWith('data:image') || mime.startsWith('image/')) return true;
+    const extension = this.getFileExtension(url.split('?')[0]).toLowerCase();
+    return ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'].includes(extension);
   }
-  
+
   addComment(): void {
     if (!this.newComment.trim() || !this.complaintId) return;
     
@@ -617,24 +587,4 @@ export class ComplaintDetailsComponent implements OnInit {
       'Image Error'
     );
   }
-  
-  // Manually map simple filenames to actual paths from database evidence table 
-  private mapKnownFilenamesToPaths(filename: string): string {
-    const knownFiles: Record<string, string> = {
-      'download.jpeg': '/uploads/2025-04-12_18-09-02_d9e6ee52-3a03-4925-9401-fa0da0468e3e.jpeg',
-      'steal_crime.jpeg': '/uploads/2025-04-12_17-51-45_f2f56232-0017-43df-b7f5-2ba09d1ac7b6.jpeg',
-      'assualt.jpeg': '/uploads/2025-04-13_00-14-23_ad3eb394-f74f-4dfc-b7a6-817223f09818.jpeg',
-      'fraud.png': '/uploads/2025-04-14_21-53-09_2fb59fe1-4336-435e-bf42-10bad8c5220c.png',
-      'drugs.jpeg': '/uploads/2025-04-14_22-00-05_bb6db602-add8-46f2-86b5-d8d38d1f69b0.jpeg'
-    };
-
-    // Check if this is a known file
-    if (filename && knownFiles[filename]) {
-      console.log(`Mapped ${filename} to ${knownFiles[filename]}`);
-      return knownFiles[filename];
-    }
-
-    // Just return the original if no match
-    return filename;
-  }
-} 
+}

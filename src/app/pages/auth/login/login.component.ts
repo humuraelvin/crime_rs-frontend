@@ -1,22 +1,55 @@
-import { Component, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { RouterModule, ActivatedRoute } from '@angular/router';
 import { AuthService, AuthResponse, MfaVerificationRequest } from '../../../core/services/auth.service';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { UserRole } from '../../../core/models/user.model';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { environment } from '@environments/environment';
+import { DEMO_ACCOUNTS } from '../../../core/demo/demo-data';
 
 @Component({
   selector: 'app-login',
   standalone: true,
   imports: [CommonModule, FormsModule, RouterModule, TranslateModule],
   template: `
-    <div class="min-h-screen flex items-center justify-center bg-gray-50 py-12">
-      <div class="max-w-md w-full p-8 bg-white rounded-xl shadow-md">
-        <h2 class="text-3xl font-semibold text-center text-gray-900 mb-6">{{ 'auth.welcomeBack' | translate }}</h2>
-        <p class="text-center text-gray-600 mb-8">{{ 'auth.signInAccount' | translate }}</p>
+    <div class="min-h-full flex items-center justify-center bg-slate-50 py-12 px-4">
+      <div class="w-full max-w-5xl grid lg:grid-cols-2 rounded-2xl overflow-hidden shadow-xl ring-1 ring-slate-200 bg-white">
+        <aside class="hidden lg:flex flex-col justify-between bg-navy-900 text-white p-10 relative overflow-hidden">
+          <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-amber-400/10 blur-3xl" aria-hidden="true"></div>
+          <div class="relative">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-amber-400 text-navy-950">
+              <span class="material-icons" aria-hidden="true">shield</span>
+            </span>
+            <h1 class="mt-8 text-3xl font-bold leading-tight text-white">Your report is the first step toward a safer community.</h1>
+            <p class="mt-4 text-navy-100">File incidents, follow the investigation and stay informed, all from one account.</p>
+          </div>
+          <ul class="relative space-y-3 text-sm text-navy-100">
+            <li class="flex items-center gap-2"><span class="material-icons text-emerald-400 text-[18px]" aria-hidden="true">check_circle</span> Status updates on every case</li>
+            <li class="flex items-center gap-2"><span class="material-icons text-emerald-400 text-[18px]" aria-hidden="true">check_circle</span> Secure evidence uploads</li>
+            <li class="flex items-center gap-2"><span class="material-icons text-emerald-400 text-[18px]" aria-hidden="true">check_circle</span> Direct comments from investigating officers</li>
+          </ul>
+        </aside>
+
+      <div class="w-full p-8 sm:p-10">
+        <h2 class="text-3xl font-semibold text-slate-900 mb-2">{{ 'auth.welcomeBack' | translate }}</h2>
+        <p class="text-slate-500 mb-8">{{ 'auth.signInAccount' | translate }}</p>
+
+        <div *ngIf="demoMode && !showMfaField" class="mb-8 rounded-xl border border-amber-200 bg-amber-50 p-4">
+          <p class="text-sm font-semibold text-amber-900 flex items-center gap-2">
+            <span class="material-icons text-[18px] text-amber-500" aria-hidden="true">bolt</span>
+            Quick demo sign-in
+          </p>
+          <p class="text-xs text-amber-800 mt-1">Any email and password works. Or jump straight into a role:</p>
+          <div class="mt-3 grid grid-cols-3 gap-2">
+            <button *ngFor="let acc of demoAccounts" type="button" (click)="useDemoAccount(acc.role)" [disabled]="isLoading"
+                    class="rounded-lg bg-white px-2 py-2 text-xs font-semibold text-navy-900 ring-1 ring-amber-200 hover:bg-amber-100 disabled:opacity-60 transition-colors">
+              {{ acc.label }}
+            </button>
+          </div>
+        </div>
 
         <!-- Main login form - visible when not in MFA mode -->
         <div *ngIf="!showMfaField">
@@ -26,7 +59,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
                 {{ 'auth.email' | translate }}
               </label>
               <input
-                class="w-full rounded-lg border-gray-300 bg-gray-50 py-3 px-4 text-gray-900 placeholder-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 focus:ring-opacity-50 transition duration-200"
+                class="w-full rounded-lg border-gray-300 bg-slate-50 py-3 px-4 text-slate-900 placeholder-slate-400 focus:border-navy-600 focus:ring-2 focus:ring-navy-200 focus:ring-opacity-50 transition duration-200"
                 id="email"
                 type="email"
                 name="email"
@@ -45,7 +78,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
               </label>
               <div class="relative">
                 <input
-                  class="w-full rounded-lg border-gray-300 bg-gray-50 py-3 px-4 text-gray-900 placeholder-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 focus:ring-opacity-50 transition duration-200"
+                  class="w-full rounded-lg border-gray-300 bg-slate-50 py-3 px-4 text-slate-900 placeholder-slate-400 focus:border-navy-600 focus:ring-2 focus:ring-navy-200 focus:ring-opacity-50 transition duration-200"
                   id="password"
                   [type]="showPassword ? 'text' : 'password'"
                   name="password"
@@ -95,7 +128,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
             <div>
               <button
-                class="w-full flex justify-center py-3 px-6 border border-transparent rounded-lg text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-blue-200 focus:ring-opacity-50 transition duration-200"
+                class="w-full flex justify-center py-3 px-6 border border-transparent rounded-lg text-sm font-semibold text-white bg-navy-900 hover:bg-navy-800 disabled:bg-navy-400 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-blue-200 focus:ring-opacity-50 transition duration-200"
                 type="submit"
                 [disabled]="!loginForm.form.valid || isLoading"
               >
@@ -133,7 +166,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
               {{ 'auth.emailVerificationCode' | translate }}
             </label>
             <input
-              class="w-full rounded-lg border-gray-300 bg-gray-50 py-3 px-4 text-gray-900 placeholder-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 focus:ring-opacity-50 transition duration-200"
+              class="w-full rounded-lg border-gray-300 bg-slate-50 py-3 px-4 text-slate-900 placeholder-slate-400 focus:border-navy-600 focus:ring-2 focus:ring-navy-200 focus:ring-opacity-50 transition duration-200"
               id="mfaCode"
               type="text"
               name="mfaCode"
@@ -159,7 +192,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
             <button
               (click)="submitMfaCode()"
-              class="px-4 py-3 border border-transparent text-sm font-semibold rounded-lg text-white bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-blue-200 focus:ring-opacity-50 transition duration-200"
+              class="px-4 py-3 border border-transparent text-sm font-semibold rounded-lg text-white bg-navy-900 hover:bg-navy-800 disabled:bg-navy-400 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-blue-200 focus:ring-opacity-50 transition duration-200"
               [disabled]="!loginData.mfaCode || isLoading"
             >
               <span *ngIf="isLoading" class="mr-2">
@@ -183,12 +216,6 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
           </div>
         </div>
 
-        <!-- Hidden form for direct navigation post-login -->
-        <!-- This technique prevents router freezes by using standard browser form submission -->
-        <form #directNavForm id="directNavForm" method="GET" style="display:none;">
-          <input type="hidden" name="dummy" value="1">
-        </form>
-
         <div class="mt-6">
           <div class="relative">
             <div class="absolute inset-0 flex items-center">
@@ -210,6 +237,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
             </a>
           </div>
         </div>
+      </div>
       </div>
     </div>
   `,
@@ -264,7 +292,10 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
     }
   `]
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
+  demoMode = environment.demoMode;
+  demoAccounts = DEMO_ACCOUNTS;
+
   loginData = {
     email: '',
     password: '',
@@ -280,13 +311,37 @@ export class LoginComponent {
   constructor(
     private authService: AuthService,
     private router: Router,
+    private route: ActivatedRoute,
     private toastr: ToastrService,
     private translateService: TranslateService
   ) {}
 
+  ngOnInit(): void {
+    const demo = this.route.snapshot.queryParamMap.get('demo');
+    if (demo && this.demoMode) {
+      this.useDemoAccount(demo.toUpperCase());
+    }
+  }
+
+  /** Fill in one of the seeded demo accounts and sign in immediately. */
+  useDemoAccount(role: string): void {
+    const account = this.demoAccounts.find(a => a.role === role) || this.demoAccounts[0];
+    this.loginData = { email: account.email, password: account.password, mfaCode: '' };
+    this.onSubmit();
+  }
+
+  private switchingAccount(): void {
+    // Switching roles from a live session: forget the previous session first so
+    // nothing from it can bleed into the new one.
+    if (this.authService.isLoggedIn) {
+      this.authService.clearSession();
+    }
+  }
+
   onSubmit(): void {
     if (this.isLoading) return;
 
+    this.switchingAccount();
     this.isLoading = true;
     console.log('Starting login process');
 

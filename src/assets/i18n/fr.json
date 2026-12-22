@@ -1,7 +1,6 @@
 {
   "app.title": "Système de Gestion de la Police & des Crimes",
   "app.welcome": "Bienvenue sur le Système de Gestion de la Police & des Crimes",
-
   "nav.home": "Accueil",
   "nav.complaints": "Plaintes",
   "nav.report": "Signaler un Crime",
@@ -12,7 +11,6 @@
   "nav.logout": "Déconnexion",
   "nav.admin": "Panneau d'Administration",
   "nav.police": "Tableau de Bord de la Police",
-
   "complaint.title": "Plaintes",
   "complaint.create": "Signaler un Crime",
   "complaint.edit": "Modifier la Plainte",
@@ -44,7 +42,6 @@
   "complaint.add_evidence": "Ajouter une Preuve",
   "complaint.remove_evidence": "Supprimer",
   "complaint.id": "ID",
-
   "crimeTypes.theft": "Vol",
   "crimeTypes.assault": "Agression",
   "crimeTypes.burglary": "Cambriolage",
@@ -53,7 +50,6 @@
   "crimeTypes.harassment": "Harcèlement",
   "crimeTypes.drugRelated": "Lié à la Drogue",
   "crimeTypes.other": "Autre",
-
   "validation.crimeTypeRequired": "Le type de crime est requis",
   "validation.locationRequired": "Le lieu est requis",
   "validation.descriptionRequired": "La description est requise",
@@ -75,7 +71,6 @@
   "validation.phoneInvalid": "Veuillez entrer un numéro de téléphone valide",
   "validation.codeRequired": "Le code de vérification est requis",
   "validation.codeInvalid": "Veuillez entrer un code à 6 chiffres valide",
-
   "actions.cancel": "Annuler",
   "actions.remove": "Supprimer",
   "actions.changeFile": "Changer de fichier",
@@ -97,7 +92,6 @@
   "actions.verify": "Vérifier",
   "actions.resend": "Renvoyer le Code",
   "actions.skip": "Ignorer pour l'instant",
-
   "auth.login": "Connexion",
   "auth.loginTitle": "Connectez-vous à votre compte",
   "auth.loginSubtitle": "Entrez vos identifiants pour accéder à votre compte",
@@ -133,7 +127,6 @@
   "auth.verificationCodeSent": "Un code de vérification a été envoyé à votre e-mail. Veuillez vérifier votre boîte de réception et dossier spam.",
   "auth.checkEmailForCode": "Veuillez vérifier votre e-mail pour le code de vérification à 6 chiffres.",
   "auth.resendCode": "Vous n'avez pas reçu le code? Renvoyer",
-
   "forgotPassword.title": "Mot de Passe Oublié",
   "forgotPassword.enterEmail": "Entrez votre adresse e-mail et nous vous enverrons un code à 6 chiffres pour réinitialiser votre mot de passe.",
   "forgotPassword.enterCode": "Veuillez entrer le code à 6 chiffres envoyé à votre e-mail.",
@@ -147,8 +140,7 @@
   "forgotPassword.resetPassword": "Réinitialiser le Mot de Passe",
   "forgotPassword.rememberPassword": "Vous vous souvenez de votre mot de passe?",
   "forgotPassword.backToLogin": "Retour à la Connexion",
-
-  "search.allTypes": "Tous les Types de Crimes",
+  "search.allTypes": "Tous les Types",
   "status.submitted": "Soumis",
   "status.under_review": "En Cours d'Examen",
   "status.assigned": "Assigné",
@@ -156,7 +148,6 @@
   "status.resolved": "Résolu",
   "status.rejected": "Rejeté",
   "status.closed": "Fermé",
-
   "messages.loading": "Chargement...",
   "messages.success": "Succès!",
   "messages.error": "Erreur!",
@@ -202,7 +193,6 @@
   "messages.codeSent": "Le code de vérification a été envoyé à votre e-mail",
   "messages.errorResendingCode": "Erreur lors de l'envoi du code de vérification. Veuillez réessayer.",
   "messages.invalidVerificationCode": "Code de vérification invalide. Veuillez réessayer.",
-
   "profile.title": "Mon Profil",
   "profile.personalInfo": "Informations Personnelles",
   "profile.updateInfo": "Modifier le Profil",
@@ -220,7 +210,6 @@
   "profile.notProvided": "Non fourni",
   "profile.refreshProfile": "Actualiser le Profil",
   "profile.addressReadOnly": "La mise à jour de l'adresse n'est pas encore prise en charge. Ce champ est en lecture seule.",
-
   "dashboard.title": "Tableau de Bord",
   "dashboard.welcomeHeader": "Bienvenue sur le Système de Gestion de la Police & des Crimes",
   "dashboard.welcomeMessage": "En tant que citoyen, vous pouvez signaler des crimes, consulter vos plaintes soumises et suivre leur statut.",
@@ -240,7 +229,6 @@
   "dashboard.stats.inProgressComplaints": "Plaintes en Cours",
   "dashboard.recentComplaints": "Plaintes Récentes",
   "dashboard.viewAll": "Voir Tout",
-
   "home.hero.title": "Système de Gestion de la Police & des Crimes",
   "home.hero.subtitle": "Sécurisé. Efficace. Transparent. Signalez les incidents en toute confiance.",
   "home.hero.tagline": "Renforcer les Communautés, un Rapport à la Fois",
@@ -277,11 +265,9 @@
   "home.footer.copyright": "© {{year}} Système de Gestion de la Police & des Crimes. Tous droits réservés.",
   "home.footer.developedBy": "Développé avec ❤️ par",
   "home.footer.developerName": "Elvin Humura",
-
   "language.en": "Anglais",
   "language.fr": "Français",
   "language.rw": "Kinyarwanda",
-
   "pagination": {
     "previous": "Précédent",
     "next": "Suivant",
@@ -335,5 +321,10 @@
   "search.allRanks": "Tous les Rangs",
   "search.allRoles": "Tous les Rôles",
   "search.allStatuses": "Tous les Statuts",
-  "search.allTypes": "Tous les Types"
+  "nav.assigned": "Assignées",
+  "nav.myCases": "Mes dossiers",
+  "nav.officers": "Agents",
+  "nav.departments": "Départements",
+  "nav.users": "Utilisateurs",
+  "nav.reports": "Rapports"
 }

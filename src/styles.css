@@ -1,65 +1,71 @@
-/* You can add global styles to this file, and also import other style files */
-/* Import toastr styles */
+/* Global styles for the Crime Reporting System */
 @import 'ngx-toastr/toastr';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Toast Styles - ensure they are visible */
-.toast-container {
-  z-index: 999999 !important;
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply font-sans bg-slate-50 text-slate-800; }
+  h1, h2, h3, h4 { @apply tracking-tight text-slate-900; }
+  input, select, textarea { @apply text-slate-900; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
+    @apply outline-none ring-2 ring-amber-400 ring-offset-1;
+  }
+  ::selection { background: #fde68a; }
 }
 
-.toast-success {
-  background-color: #51A351 !important;
-}
+/* Toastr */
+.toast-container { z-index: 999999 !important; }
+.toast-container .ngx-toastr { border-radius: 0.75rem; box-shadow: 0 10px 30px rgba(15, 42, 77, 0.25); }
+.toast-success { background-color: #15803d !important; }
+.toast-error { background-color: #b91c1c !important; }
+.toast-info { background-color: #1d4ed8 !important; }
+.toast-warning { background-color: #b45309 !important; }
 
-.toast-error {
-  background-color: #BD362F !important;
-}
-
-.toast-info {
-  background-color: #2F96B4 !important;
-}
-
-.toast-warning {
-  background-color: #F89406 !important;
-}
-
-/* Enhanced Form Elements Styling */
 @layer components {
   .form-input {
-    @apply w-full px-4 py-3 rounded-md border border-gray-300 shadow-sm;
-    @apply focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 focus:outline-none;
-    @apply transition-all duration-200 ease-in-out;
-    @apply bg-white text-gray-800;
+    @apply w-full px-4 py-3 rounded-lg border border-slate-300 shadow-sm bg-white text-slate-900;
+    @apply focus:border-navy-600 focus:ring-2 focus:ring-navy-200 focus:outline-none transition-all duration-200;
   }
-  
-  .form-label {
-    @apply block text-sm font-medium text-gray-700 mb-2;
-  }
-  
-  .form-error {
-    @apply text-xs text-red-500 mt-1.5;
-  }
-  
-  .form-group {
-    @apply mb-5;
-  }
-  
+  .form-label { @apply block text-sm font-medium text-slate-700 mb-2; }
+  .form-error { @apply text-xs text-red-600 mt-1.5; }
+  .form-group { @apply mb-5; }
   .form-button-primary {
-    @apply w-full flex justify-center py-3 px-4 border border-transparent rounded-md;
-    @apply shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700;
-    @apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500;
-    @apply transition-colors duration-200 ease-in-out;
+    @apply w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-semibold text-white bg-navy-900 hover:bg-navy-800;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-navy-600 transition-colors duration-200;
   }
-  
   .form-button-secondary {
-    @apply w-full flex justify-center py-3 px-4 border border-gray-300 rounded-md;
-    @apply shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50;
-    @apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500;
-    @apply transition-colors duration-200 ease-in-out;
+    @apply w-full flex justify-center py-3 px-4 border border-slate-300 rounded-lg shadow-sm text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-navy-600 transition-colors duration-200;
   }
+
+  .card { @apply bg-white rounded-xl shadow-sm ring-1 ring-slate-200/70; }
+  .page { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8; }
+  .page-title { @apply text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight; }
+  .page-subtitle { @apply text-slate-500 mt-1; }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-navy-900 hover:bg-navy-800 shadow-sm transition-colors;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 bg-white ring-1 ring-slate-300 hover:bg-slate-50 transition-colors;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-navy-950 bg-amber-400 hover:bg-amber-300 shadow-sm transition-colors;
+  }
+  .status-pill { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold; }
+  .empty-state { @apply flex flex-col items-center justify-center text-center py-14 px-6 text-slate-500; }
+  .skeleton { @apply animate-pulse bg-slate-200 rounded; }
 }
 
+/* Make the legacy blue buttons across the app match the civic palette */
+.bg-blue-600 { background-color: #0f2a4d !important; }
+.hover\:bg-blue-700:hover { background-color: #1b2f4d !important; }
+.bg-blue-500 { background-color: #1d4ed8 !important; }
+.text-blue-600 { color: #1d4ed8 !important; }
+.hover\:text-blue-800:hover, .hover\:text-blue-900:hover { color: #0f2a4d !important; }
+.bg-indigo-600 { background-color: #0f2a4d !important; }
+.hover\:bg-indigo-700:hover { background-color: #1b2f4d !important; }
+.bg-green-600 { background-color: #15803d !important; }
+.hover\:bg-green-700:hover { background-color: #166534 !important; }

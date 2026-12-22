@@ -7,6 +7,19 @@ export default {
   theme: {
     extend: {
       colors: {
+        navy: {
+          50: '#f2f6fb',
+          100: '#e1eaf5',
+          200: '#c7d4e6',
+          300: '#9db3d0',
+          400: '#6d8bb5',
+          500: '#4a6c9b',
+          600: '#365481',
+          700: '#2a4368',
+          800: '#1b2f4d',
+          900: '#0f2a4d',
+          950: '#0a1a30',
+        },
         primary: {
           50: '#eef2ff',
           100: '#dfe7fd',

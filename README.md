@@ -1,4 +1,34 @@
-# CrimeReportingFrontend
+# Crime Reporting System (frontend)
+
+Angular 17 + Tailwind CSS front end for a civic crime-reporting platform: citizens file and track complaints, police officers investigate assigned cases, and administrators manage officers, departments, users, reports and system settings.
+
+## Live demo
+
+**https://crime-reporting-system.vercel.app**
+
+The hosted build runs in **demo mode**: the Spring Boot backend lives in a separate repository, so an `HttpInterceptor` (`src/app/core/demo/`) answers every API call from seeded data kept in your browser's `localStorage`. Nothing leaves your browser; use the "Reset demo data" link in the banner to start over.
+
+Sign in with any email/password, or use the seeded accounts (password `demo1234`):
+
+| Role | Email |
+| --- | --- |
+| Citizen | `citizen@demo.gov` |
+| Police officer | `officer@demo.gov` |
+| Administrator | `admin@demo.gov` |
+
+Everything works end to end in demo mode: filing complaints with evidence uploads, status updates and comments, officer assignment, dashboards with charts, PDF report generation and system settings.
+
+### Run locally
+
+```bash
+npm ci
+npm start          # http://localhost:4200
+npm run build      # production build -> dist/crime-reporting-frontend/browser
+```
+
+Demo mode is controlled by the `demoMode` flag in `src/environments/environment*.ts`. Set it to `false` and point `apiUrl` at a running backend to use the real HTTP code paths.
+
+---
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.6.
 

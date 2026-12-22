@@ -16,7 +16,7 @@ import { of } from 'rxjs';
     <div class="min-h-screen bg-gray-100">
       <div class="container mx-auto px-4 py-8">
         <h1 class="text-3xl font-bold text-gray-900 mb-4">Officer Dashboard</h1>
-        <p class="text-gray-700 mb-8">Welcome back, Officer {{ officerName }}!</p>
+        <p class="text-gray-700 mb-8">Welcome back, {{ stats.rank || 'Officer' }} {{ officerName }}.</p>
         
         <div *ngIf="loading" class="flex justify-center">
           <app-loading-spinner [size]="'lg'" [color]="'primary'"></app-loading-spinner>
@@ -93,8 +93,14 @@ import { of } from 'rxjs';
               </div>
               <p class="text-gray-600">View and manage complaints assigned to you</p>
             </a>
-            
-            
+
+            <a routerLink="/police/my-cases" class="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow">
+              <div class="flex items-center mb-3">
+                <span class="material-icons text-indigo-600 mr-2">folder_open</span>
+                <h3 class="text-xl font-semibold text-gray-800">My Cases</h3>
+              </div>
+              <p class="text-gray-600">Update investigation status and add case notes</p>
+            </a>
           </div>
           
           <!-- Recent Activity -->
@@ -117,7 +123,7 @@ import { of } from 'rxjs';
                       <div class="text-sm font-medium text-gray-900">#{{ complaint.id }}</div>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap">
-                      <div class="text-sm text-gray-900">{{ complaint.category || complaint.crimeType || 'N/A' }}</div>
+                      <div class="text-sm text-gray-900">{{ formatStatus(complaint.category || complaint.crimeType || 'N/A') }}</div>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap">
                       <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full"
